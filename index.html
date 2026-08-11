@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Arsha ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .script { font-family: 'Dancing Script', cursive; }
+
+        /* ========== FLOATING PARTICLES ========== */
+        #particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            user-select: none;
+        }
+        @keyframes floatUp {
+            0%   { transform: translateY(0) scale(0.3) rotate(0deg); opacity: 0; }
+            10%  { opacity: 0.7; }
+            90%  { opacity: 0.7; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(720deg); opacity: 0; }
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5rem 1.5rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: #ff758c;
+            text-shadow: 0 0 30px rgba(255, 117, 140, 0.4);
+        }
+
+        /* ========== FADE IN ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== GLASS CARD ========== */
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            max-width: 720px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+        .pink-text { color: #ff758c; }
+        .purple-text { color: #b388ff; }
+
+        /* ========== HERO ========== */
+        #hero {
+            background: radial-gradient(ellipse at center, rgba(179, 136, 255, 0.15) 0%, transparent 70%);
+        }
+        #hero h1 {
+            font-size: 4.5rem;
+            color: #ff758c;
+            text-shadow: 0 0 40px rgba(255, 117, 140, 0.6);
+            margin-bottom: 0.5rem;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { text-shadow: 0 0 30px rgba(255, 117, 140, 0.4); }
+            50%      { text-shadow: 0 0 60px rgba(255, 117, 140, 0.8); }
+        }
+        #hero .sub {
+            font-size: 1.3rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+        .scroll-hint {
+            margin-top: 3rem;
+            font-size: 0.85rem;
+            opacity: 0.5;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(10px); }
+        }
+
+        /* ========== LETTER ========== */
+        .letter-text {
+            font-size: 1.05rem;
+            line-height: 2;
+            text-align: left;
+        }
+        .letter-text p { margin-bottom: 1.2rem; }
+        .letter-text .signoff {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* ========== MISS CARDS ========== */
+        .cards-row {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 900px;
+            margin-top: 2rem;
+        }
+        .miss-card {
+            width: 240px;
+            height: 280px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(179, 136, 255, 0.18), rgba(255, 117, 140, 0.18));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            padding: 1rem;
+        }
+        .miss-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 117, 140, 0.3);
+        }
+        .miss-card .front { font-size: 1.8rem; font-weight: 600; }
+        .miss-card .back {
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: rgba(15, 12, 41, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .miss-card:hover .back { opacity: 1; }
+        .miss-card .emoji-big { font-size: 3rem; margin-bottom: 0.5rem; }
+
+        /* ========== STAIRCASE ========== */
+        #staircase .glass {
+            border: 2px dashed rgba(255, 117, 140, 0.4);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        #staircase .glass:hover {
+            background: rgba(255, 117, 140, 0.1);
+        }
+        #joke-box {
+            display: none;
+            margin-top: 1.5rem;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #ff758c;
+        }
+        #joke-box.show { display: block; animation: fadePop 0.5s ease; }
+        @keyframes fadePop {
+            0%   { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ========== GALLERY ========== */
+        .gallery-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 860px;
+            margin-top: 2rem;
+        }
+        .polaroid {
+            background: #fff;
+            padding: 8px 8px 36px 8px;
+            border-radius: 4px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+            transform: rotate(var(--rot, -4deg));
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            width: 220px;
+            cursor: pointer;
+        }
+        .polaroid:nth-child(even) { --rot: 4deg; }
+        .polaroid:hover {
+            transform: scale(1.12) rotate(0deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+        .polaroid .photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #d0d0d0;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+        .polaroid .caption {
+            color: #333;
+            text-align: center;
+            margin-top: -26px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        /* ========== COUNTDOWN ========== */
+        .countdown-row {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 1rem 1.8rem;
+            min-width: 100px;
+            text-align: center;
+        }
+        .time-box .num {
+            display: block;
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #ff758c;
+            line-height: 1.2;
+        }
+        .time-box .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+        }
+
+        /* ========== FINAL ========== */
+        #final h2 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        .final-note {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            opacity: 0.8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            #hero h1 { font-size: 2.8rem; }
+            .section-title { font-size: 2.2rem; }
+            .glass { padding: 2rem 1.2rem; }
+            .miss-card { width: 200px; height: 240px; }
+            .time-box { min-width: 70px; padding: 0.8rem 1rem; }
+            .time-box .num { font-size: 2rem; }
+            .polaroid { width: 180px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ PARTICLES ============ -->
+    <div id="particles-container"></div>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="fade-in">
+        <h1 class="script">Happy Birthday, Arsha ❤️</h1>
+        <p class="sub">To the girl who made 10,000 miles feel like nothing</p>
+        <p class="scroll-hint">✦ scroll down, my love ✦</p>
+    </section>
+
+    <!-- ============ LOVE LETTER ============ -->
+    <section id="letter" class="fade-in">
+        <div class="glass letter-text">
+            <h2 class="script pink-text" style="font-size: 2.5rem; margin-bottom: 1rem; text-align: center;">
+                My Dearest Arsha,
+            </h2>
+            <p>
+                Two years ago, on <strong class="pink-text">May 11, 2024</strong>, our story began — and my life 
+                has never been the same. We've spent these past two years loving each other across 
+                cities, across states, across miles that would've broken anything less than what we have.
+            </p>
+            <p>
+                I know I'm not there to hold your hand on your birthday, to blow out the candles with you, 
+                or to pull you into a tight hug the moment you wake up. But I hope this little corner of 
+                the internet can be my arms reaching across all that distance to wrap around you.
+            </p>
+            <p>
+                I miss you. I miss <em>everything</em> about you — your eyes that feel like home, 
+                your hair that I could run my fingers through forever, your smell that lingers in my memory 
+                like a perfume I never want to forget.
+            </p>
+            <p>
+                This is my gift to you, Arsha. A tiny universe built just for you, with all the love 
+                my heart can hold.
+            </p>
+            <div class="signoff script pink-text">
+                Yours, always &amp; everywhere,<br>Arav 💕
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHAT I MISS ============ -->
+    <section id="miss" class="fade-in">
+        <h2 class="section-title script">What I Miss Most...</h2>
+        <p style="opacity: 0.7; margin-bottom: 0.5rem;">Hover over each card to see</p>
+        <div class="cards-row">
+            <div class="miss-card">
+                <div class="front">
+                    <div class="emoji-big">👀</div>
+                    <span>Your Eyes</span>
+                </div>
+                <div class="back">
+                    The way they crinkle when you smile. The way they look at me like I'm the only person in the world. I could get lost in them forever and never want to be found.
+                </div>
+            </div>
+            <div class="miss-card">
+                <div class="front">
+                    <div class="emoji-big">💇‍♀️</div>
+                    <span>Your Hair</span>
+                </div>
+                <div class="back">
+                    The way it falls perfectly around your face. The way it smells when you've just washed it. I miss running my hands through it while we talk late into the night.
+                </div>
+            </div>
+            <div class="miss-card">
+                <div class="front">
+                    <div class="emoji-big">🌸</div>
+                    <span>Your Smell</span>
+                </div>
+                <div class="back">
+                    That one scent that's unmistakably, uniquely YOU. Your perfume, your skin, your everything — it's the smell of home, of comfort, of love. I'd bottle it if I could.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STAIRCASE ============ -->
+    <section id="staircase" class="fade-in">
+        <div class="glass" onclick="revealJoke()">
+            <h2 class="script" style="font-size: 3rem; margin-bottom: 0.5rem;">Our Favorite Spot 🪜</h2>
+            <p style="opacity: 0.8;">You know the one… 😏 <strong style="color:#ff758c;">(click me)</strong></p>
+            <div id="joke-box">
+                <p>
+                    <strong>Ahem.</strong><br>
+                    Presenting: The Legendary Staircase of Doom™ 🚪<br>
+                    A.K.A. the most romantic, slightly risky, definitely-worth-it<br>
+                    <span style="font-size: 1.6rem;">✨ VIP Kissing Booth ✨</span><br><br>
+                    Where we mastered the art of:<br>
+                    Sneaking kisses 🫣 • Perfect timing ⏱️ • Not getting caught 🤫<br>
+                    <br>
+                    Those stairs have seen more love than most couples' apartments.<br>
+                    Miss those moments like crazy. 🥹💋
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="gallery" class="fade-in">
+        <h2 class="section-title script">Us ❤️</h2>
+        <p style="opacity: 0.7; margin-bottom: 0.5rem;">
+            Every picture holds a piece of my heart
+        </p>
+        <div class="gallery-grid">
+            <!-- 
+                ⭐ HOW TO ADD YOUR PHOTOS ⭐
+                Replace the style="background-image: url(...)" with your actual image links.
+                You can upload photos to imgur.com, postimages.org, or any free image host,
+                then paste the direct image URL here.
+            -->
+            <div class="polaroid">
+                <div class="photo" style="background-image: url('placeholder-1.jpg');">
+                    📸 Your photo here
+                </div>
+                <p class="caption">My Favorite Smile</p>
+            </div>
+            <div class="polaroid">
+                <div class="photo" style="background-image: url('placeholder-2.jpg');">
+                    📸 Your photo here
+                </div>
+                <p class="caption">The Staircase Era</p>
+            </div>
+            <div class="polaroid">
+                <div class="photo" style="background-image: url('placeholder-3.jpg');">
+                    📸 Your photo here
+                </div>
+                <p class="caption">Forever Yours</p>
+            </div>
+            <div class="polaroid">
+                <div class="photo" style="background-image: url('placeholder-4.jpg');">
+                    📸 Your photo here
+                </div>
+                <p class="caption">Distance Means Nothing</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ COUNTDOWN + FINAL ============ -->
+    <section id="final" class="fade-in">
+        <h2 class="script section-title">Countdown to Your Day 🎂</h2>
+        <div class="countdown-row">
+            <div class="time-box">
+                <span class="num" id="days">00</span>
+                <span class="label">Days</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="hours">00</span>
+                <span class="label">Hours</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="mins">00</span>
+                <span class="label">Minutes</span>
+            </div>
+            <div class="time-box">
+                <span class="num" id="secs">00</span>
+                <span class="label">Seconds</span>
+            </div>
+        </div>
+        <br><br>
+        <h2 class="script" style="font-size: 3rem; color: #ff758c; text-shadow: 0 0 30px rgba(255,117,140,0.4);">
+            I love you endlessly, Arsha. 💖
+        </h2>
+        <p class="final-note">— Arav</p>
+    </section>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ---- Floating Particles ----
+        (function createParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['❤️', '✨', '🌸', '💖', '🫶', '💕', '🌟', '🦋'];
+            let running = true;
+
+            function spawn() {
+                if (!running) return;
+                const el = document.createElement('span');
+                el.className = 'particle';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 1.2 + 1) + 'rem';
+                el.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                el.style.animationDelay = '0s';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 12000);
+            }
+            // spawn every 350ms
+            const interval = setInterval(spawn, 350);
+            // cleanup if needed (not critical for this use case)
+        })();
+
+        // ---- Scroll Fade-In ----
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // ---- Staircase Joke Reveal ----
+        function revealJoke() {
+            const box = document.getElementById('joke-box');
+            box.classList.toggle('show');
+        }
+
+        // ---- Countdown Timer ----
+        function updateCountdown() {
+            const now = new Date();
+            let year = now.getFullYear();
+            // If birthday (Aug 11) already passed this year, target next year
+            if (now.getMonth() > 7 || (now.getMonth() === 7 && now.getDate() >= 11)) {
+                year++;
+            }
+            const target = new Date(year, 7, 11, 0, 0, 0); // Aug 11
+            const diff = target - now;
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = '🎉';
+                document.getElementById('mins').textContent = '🎉';
+                document.getElementById('secs').textContent = '🎉';
+                return;
+            }
+            const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            document.getElementById('days').textContent   = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent  = String(hours).padStart(2, '0');
+            document.getElementById('mins').textContent   = String(minutes).padStart(2, '0');
+            document.getElementById('secs').textContent   = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
